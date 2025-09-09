@@ -1,0 +1,33 @@
+# Java / Maven / Gradle
+target/
+build/
+out/
+.gradle/
+.mvn/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IntelliJ / Eclipse
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+
+# Node / Frontend
+node_modules/
+dist/
+coverage/
+.next/
+.nuxt/
+.vite/
+*.cache/
+
+# System / narzędzia
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Logi i środowisko
+*.log
+.env
+.env.*
