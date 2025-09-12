@@ -1,12 +1,13 @@
 package com.git.villagermateo.crmservice.controller;
 
+import com.git.villagermateo.crmservice.dto.CompanyCreateRequest;
 import com.git.villagermateo.crmservice.dto.CompanyDto;
 import com.git.villagermateo.crmservice.mapper.CompanyMapper;
+import com.git.villagermateo.crmservice.model.Company;
 import com.git.villagermateo.crmservice.service.CompanyService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -31,5 +32,21 @@ public class CompanyController {
         return mapper.toDto(service.findById(id));
     }
 
+    @PostMapping
+    public CompanyDto create(@Valid @RequestBody CompanyCreateRequest req) {
+        return mapper.toDto(service.create(mapper.fromCreate(req)));
+    }
 
+    @PutMapping("/{id}")
+    public CompanyDto update(@PathVariable Long id, @Valid @RequestBody CompanyCreateRequest req) {
+        Company existing = service.findById(id);
+        mapper.apply(req, existing);
+        return mapper.toDto(service.update(id, existing));
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
 }
